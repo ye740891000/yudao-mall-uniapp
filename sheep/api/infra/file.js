@@ -1,4 +1,6 @@
-import { baseUrl, apiPath } from '@/sheep/config';
+import { apiPath, baseUrl } from '@/sheep/config';
+
+const tenantId = import.meta.env.TENANT_ID;
 
 const FileApi = {
   // 上传文件
@@ -15,8 +17,8 @@ const FileApi = {
         name: 'file',
         header: {
           // Accept: 'text/json',
-          Accept : '*/*',
-          'tenant-id' :'1',
+          Accept: '*/*',
+          'tenant-id': tenantId,
           // Authorization:  'Bearer test247',
         },
         success: (uploadFileRes) => {

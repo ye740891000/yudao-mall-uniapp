@@ -12,6 +12,8 @@ import {
 } from '@/sheep/hooks/useModal';
 import AuthUtil from '@/sheep/api/member/auth';
 
+const tenantId = import.meta.env.TENANT_ID;
+
 const options = {
 	// 显示操作成功消息 默认不显示
 	showSuccess: false,
@@ -97,8 +99,8 @@ http.interceptors.request.use(
     }
 		// TODO 芋艿：特殊处理
     config.header['Accept'] = '*/*'
-    config.header['tenant-id'] = '1';
-    config.header['terminal'] = '20';
+    config.header['tenant-id'] = tenantId;
+    config.header['terminal'] = '10';
     // config.header['Authorization'] = 'Bearer test247';
 		return config;
 	},
