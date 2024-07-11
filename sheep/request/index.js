@@ -4,15 +4,13 @@
  */
 
 import Request from 'luch-request';
-import { baseUrl, apiPath } from '@/sheep/config';
+import { baseUrl, apiPath, tenantId } from '@/sheep/config';
 import $store from '@/sheep/store';
 import $platform from '@/sheep/platform';
 import {
 	showAuthModal
 } from '@/sheep/hooks/useModal';
 import AuthUtil from '@/sheep/api/member/auth';
-
-const tenantId = import.meta.env.TENANT_ID;
 
 const options = {
 	// 显示操作成功消息 默认不显示
