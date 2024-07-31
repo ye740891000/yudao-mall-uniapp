@@ -72,7 +72,7 @@ const app = defineStore({
         this.platform = {
           share: {
             methods: ["poster", "link"],
-            linkAddress: "http://127.0.0.1:3000", // TODO 芋艿：可以考虑改到 .env 那
+            linkAddress: "http://100.98.111.36:3000", // TODO 芋艿：可以考虑改到 .env 那
             posterInfo: {
               "user_bg": "/static/img/shop/config/user-poster-bg.png",
               "goods_bg": "/static/img/shop/config/goods-poster-bg.png",

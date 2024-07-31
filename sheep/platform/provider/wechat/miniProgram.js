@@ -10,7 +10,7 @@ let subscribeEventList = [];
 // 加载微信小程序
 function load() {
   checkUpdate();
-  getSubscribeTemplate();
+  // getSubscribeTemplate();
 }
 
 // 微信小程序静默授权登陆
@@ -163,12 +163,12 @@ const checkUpdate = async (silence = true) => {
 };
 
 // 获取订阅消息模板
-async function getSubscribeTemplate() {
-  const { code, data } = await third.wechat.getSubscribeTemplateList();
-  if (code === 0) {
-    subscribeEventList = data;
-  }
-}
+// async function getSubscribeTemplate() {
+//   const { code, data } = await third.wechat.getSubscribeTemplateList();
+//   if (code === 0) {
+//     subscribeEventList = data;
+//   }
+// }
 
 // 订阅消息
 function subscribeMessage(event) {
