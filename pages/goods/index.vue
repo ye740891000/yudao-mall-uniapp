@@ -113,7 +113,7 @@
 	import detailCommentCard from './components/detail/detail-comment-card.vue';
 	import detailContentCard from './components/detail/detail-content-card.vue';
 	import detailActivityTip from './components/detail/detail-activity-tip.vue';
-	import { isEmpty } from 'lodash';
+	import { isEmpty } from 'lodash-es';
   import SpuApi from '@/sheep/api/product/spu';
 
 	onPageScroll(() => {});
@@ -156,11 +156,9 @@
       data: JSON.stringify({
         items: [{
           skuId: e.id,
-          count: e.goods_num
-        }],
-        // TODO 芋艿：后续清理掉这 2 参数
-        deliveryType: 1,
-        pointStatus: false,
+          count: e.goods_num,
+		      categoryId: state.goodsInfo.categoryId
+        }]
       }),
     });
 	}
