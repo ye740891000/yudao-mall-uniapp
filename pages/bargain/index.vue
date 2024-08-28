@@ -34,7 +34,7 @@
 							<text class="txt">后结束</text>
 						</view>
 						<view class="contP">
-							<view><text style="font-size:20rpx">最低:￥</text>{{item.bargainMinPrice}}</view>
+							<view><text style="font-size:20rpx">最低:￥</text>{{fen2yuan(item.bargainMinPrice)}}</view>
 							<view class="but" @click="sheep.$router.go('/pages/bargain/details/details', { id: item.id })">参与砍价</view>
 						</view>
 					</view>
@@ -51,6 +51,7 @@
 		ref
 	} from 'vue';
 	import countDown from '@/sheep/components/countDown/index.vue'
+	import { fen2yuan } from '@/sheep/hooks/useGoods';
 	import BargainApi from "@/sheep/api/promotion/bargain.js";
 	import sheep from '@/sheep';
 	import {
