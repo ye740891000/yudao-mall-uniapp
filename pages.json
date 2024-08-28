@@ -643,6 +643,36 @@
 					}
 				}
 			]
+		},
+		{
+			"root": "pages/bargain",
+			"pages": [
+				{
+					"path": "index",
+					"style": {
+						"navigationBarTitleText": "砍价"
+					},
+					"meta": {
+						"auth": false,
+						"sync": true,
+						"title": "砍价详情",
+						"group": "砍价"
+					}
+				},
+				{
+					"path" : "details/details",
+					"style" : 
+					{
+						"navigationBarTitleText" : "砍价详情"
+					},
+					"meta": {
+						"auth": false,
+						"sync": true,
+						"title": "砍价详情",
+						"group": "砍价"
+					}
+				}
+			]
 		}
 	],
 	"globalStyle": {
