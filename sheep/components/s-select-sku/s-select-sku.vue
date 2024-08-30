@@ -82,7 +82,7 @@
 	});
 
 	const propertyList = convertProductPropertyList(props.goodsInfo.skus);
-
+	console.log('传递来的sku信息',props.goodsInfo.skus)
 	// SKU 列表
 	const skuList = computed(() => {
 		let skuPrices = props.goodsInfo.skus;

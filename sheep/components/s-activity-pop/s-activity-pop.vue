@@ -2,20 +2,23 @@
 <template>
   <su-popup :show="show" type="bottom" round="20" @close="emits('close')" showClose>
     <view class="model-box">
-      <view class="title ss-m-t-16 ss-m-l-20 ss-flex">营销活动</view>
+      <view class="title ss-m-t-16 ss-m-l-20 ss-flex">优惠</view>
       <scroll-view
         class="model-content ss-m-t-50"
         scroll-y
         :scroll-with-animation="false"
         :enable-back-to-top="true"
       >
-        <view v-for="item in state.activityInfo" :key="item.id">
-          <view class="ss-flex ss-col-top ss-m-b-40" @tap="onGoodsList(item)">
-            <view class="model-content-tag ss-flex ss-row-center">满减</view>
+        <view class="actBox" v-for="item in state.activityInfo" :key="item.id">
+          <view class="boxCont ss-flex ss-col-top ss-m-b-40" @tap="onGoodsList(item)">
+            <view class="model-content-tag ss-flex ss-row-center">活动</view>
             <view class="ss-m-l-20 model-content-title ss-flex-1">
-              <view class="ss-m-b-24" v-for="rule in state.activityMap[item.id]?.rules" :key="rule">
+              <view class="contBu ss-m-b-24" v-for="rule in state.activityMap[item.id]?.rules" :key="rule">
                 {{ formatRewardActivityRule(state.activityMap[item.id], rule) }}
               </view>
+			  <view class="contBu ss-m-b-24">
+			  	2024.08.05-2025.10.10
+			  </view>
             </view>
             <text class="cicon-forward" />
           </view>
@@ -45,7 +48,7 @@
     activityInfo: computed(() => props.modelValue),
     activityMap: {}
   });
-
+  console.log('shuju',state)
   watch(
     () => props.show,
     () => {
@@ -73,6 +76,7 @@
   .model-box {
     height: 60vh;
     .title {
+	justify-content: center;
       font-size: 36rpx;
       height: 80rpx;
       font-weight: bold;
@@ -80,26 +84,50 @@
     }
   }
   .model-content {
+	  height: 300rpx;
     padding: 0 20rpx;
     box-sizing: border-box;
+	background-color: red;
     .model-content-tag {
-      background: rgba(#ff6911, 0.1);
-      font-size: 24rpx;
+      // background: rgba(#ff6911, 0.1);
+      font-size: 35rpx;
       font-weight: 500;
       color: #ff6911;
-      line-height: 42rpx;
-      width: 68rpx;
-      height: 32rpx;
-      border-radius: 5rpx;
+      line-height: 150rpx;
+      width: 150rpx;
+      height: 150rpx;
+	  text-align: center;
+      // border-radius: 5rpx;
     }
     .model-content-title {
+	  height: 150rpx;
       font-size: 26rpx;
       font-weight: 500;
       color: #333333;
+	  background-color: gold;
+	  overflow: hidden;
     }
     .cicon-forward {
       font-size: 28rpx;
       color: #999999;
     }
+  }
+  
+  // 新增的
+  .actBox{
+	  width: 700rpx;
+	  height: 150rpx;
+	  background-color: #fff2f2;
+	  margin: 10rpx auto;
+	  border-radius: 10rpx;
+  }
+  .boxCont{
+	  width: 700rpx;
+	  height: 150rpx;
+	  align-items: center;
+  }
+  .contBu{
+	  height: 75rpx;
+	  line-height: 75rpx;
   }
 </style>

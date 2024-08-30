@@ -90,6 +90,7 @@
     if (code !== 0) {
       return;
     }
+	console.log('nihao ')
     state.categoryList = handleTree(data);
   }
 

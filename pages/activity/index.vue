@@ -123,6 +123,7 @@
     if (code !== 0) {
       return;
     }
+	console.log('nibuhao ')
     state.pagination.list = _.concat(state.pagination.list, data.list);
     state.pagination.total = data.total;
     state.loadStatus = state.pagination.list.length < state.pagination.total ? 'more' : 'noMore';
