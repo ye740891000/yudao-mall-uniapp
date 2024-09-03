@@ -15,16 +15,16 @@
 					<su-swiper class="ss-m-b-14" isPreview :list="formatGoodsSwiper(state.goodsInfo.sliderPicUrls)"
 						otStyle="tag" imageMode="widthFix" dotCur="bg-mask-40" :seizeHeight="750" />
 					<!-- 限时折扣 -->
-					<view class="discount">
+					<view class="discount" v-if="setShow">
 						<image class="disImg" src="../../static/images/dis.png"></image>
 						<view class="discountCont">
 							<view class="disContT">
 								<view class="disContT1">
 									<view class="disContT1P">
-										￥0.7
+										￥{{fen2yuan(settleData.price)}}
 									</view>
 									<view class="disContT1End">
-										限时到手￥0.4
+										直降￥{{fen2yuan( state.goodsInfo.price - settleData.price)}}
 									</view>
 								</view>
 								<view class="disContT2">
@@ -33,12 +33,12 @@
 							</view>
 							<view class="disContB">
 								<view class="disContB1">
-									价格：￥1 丨 剩余：100
+									价格：￥{{fen2yuan(state.goodsInfo.price)}} 丨 剩余：{{settleData.stock}}
 								</view>
 								<view class="disContB2">
 									距结束仅剩
 									<countDown :tipText="' '" :bgColor="bgColor" :dayText="':'" :hourText="':'"
-										:minuteText="':'" :secondText="' '" :datatime="1725033600000 / 1000"
+										:minuteText="':'" :secondText="' '" :datatime="settleData.endTime / 1000"
 										:isDay="false" />
 								</view>
 							</view>
@@ -47,7 +47,7 @@
 					<!-- 限时折扣 -->
 					<!-- 价格+标题 -->
 					<view class="title-card detail-card ss-p-y-40 ss-p-x-20">
-						<view class="ss-flex ss-row-between ss-col-center ss-m-b-26">
+						<view class="ss-flex ss-row-between ss-col-center ss-m-b-26" v-if="!setShow">
 							<view class="price-box ss-flex ss-col-bottom">
 								<view class="price-text ss-m-r-16">
 									{{ fen2yuan(state.selectedSku.price || state.goodsInfo.price) }}
@@ -121,8 +121,8 @@
 					@get="onGet" /> -->
 
 				<!-- 满减送/限时折扣活动弹窗 -->
-				<s-activity-pop v-model="state.activityInfo" :show="state.showActivityModel"
-					@close="state.showActivityModel = false" />
+				<s-activity-pop v-model="state" :show="state.showActivityModel"
+					@close="state.showActivityModel = false" @get="onGet" />
 			</block>
 		</s-layout>
 	</view>
@@ -261,15 +261,38 @@
 		} = await CouponApi.getCouponTemplateList(state.goodsId, 2, 10);
 		if (code === 0) {
 			state.couponInfo = data;
+			console.log('优惠券',state)
 		}
 	}
 	//获取结算信息
+	const setShow = ref(false)
 	const settleData = ref()
 	async function getSettlementByIds(ids) {
 	  const { data } = await SpuApi.getSettlementProduct(ids);
-	  settleData.value = data
+	  settleData.value = handle(data)
 	  console.log('结算信息',data)
-	  return data;
+	  console.log('处理后数据',settleData.value)
+	}
+	//判断是否有限时折扣信息
+	function handle(array){
+		let setList = {}
+		array.forEach(item => {
+			item.skus.forEach(items => {
+				if(items.type == 4){
+					setShow.value = true
+					setList = items
+					return;
+				}
+			})
+		})
+		// 将库存信息加入
+		state.goodsInfo.skus.forEach(item =>{
+			if(item.id == setList.skuId){
+				setList.stock = item.stock
+			}
+		})
+		
+		return setList
 	}
 	onLoad((options) => {
 		// 非法参数
