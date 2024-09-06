@@ -387,3 +387,45 @@ export function formatRewardActivityRule(activity, rule) {
   }
   return '';
 }
+// 新增将时间搓转换为开始时间-结束时间的格式
+export function formatDateRange(startTimestamp, endTimestamp) {
+  // 定义一个辅助函数来格式化时间戳为 YYYY.MM.DD 格式
+  const formatDate = (timestamp) => {
+    const date = new Date(timestamp);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // 月份从0开始，所以需要+1
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}.${month}.${day}`;
+  };
+
+  // 格式化开始和结束时间
+  const start = formatDate(startTimestamp);
+  const end = formatDate(endTimestamp);
+
+  // 返回格式化的日期范围
+  return `${start}-${end}`;
+}
+
+//处理活动信息
+export function handList(orders) {
+		const typeMap = {
+			'1':'秒杀活动',
+			'2':'砍价活动',
+			'3':'拼团活动',
+			'4':'限时折扣',
+			'5':'满减送',
+			'6':'会员折扣',
+			'7':'优惠券',
+			'8':'积分'
+		};
+	
+		// 给每个订单对象添加 typeName 属性
+		// console.log('函数',orders)
+		let updatedOrders = orders.map(order => {
+			return {
+				...order, // 展开现有的订单对象属性
+				typeName: typeMap[order.type] // 添加 typeName 属性
+			};
+		});
+		return updatedOrders
+	};

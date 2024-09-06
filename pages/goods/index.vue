@@ -145,7 +145,8 @@
 	import {
 		formatSales,
 		formatGoodsSwiper,
-		fen2yuan
+		fen2yuan,
+		handList
 	} from '@/sheep/hooks/useGoods';
 	import detailNavbar from './components/detail/detail-navbar.vue';
 	import detailCellSku from './components/detail/detail-cell-sku.vue';
@@ -331,13 +332,14 @@
 			if (res.code !== 0) {
 				return;
 			}
-			res.data.forEach(activity => {
+			let activData = handList(res.data)
+			activData.forEach(activity => {
 				if ([1, 2, 3].includes(activity.type)) { // 情况一：拼团/秒杀/砍价
 					state.activityList.push(activity);
 				} else if (activity.type === 5) { // 情况二：满减送
 					state.activityInfo.push(activity);
 				} else { // 情况三：限时折扣 TODO 芋艿
-					console.log('待实现！优先级不高');
+					// console.log('待实现！优先级不高');
 				}
 			})
 		});

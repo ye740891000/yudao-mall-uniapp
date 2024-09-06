@@ -4,17 +4,16 @@
 		<view class="model-box">
 			<view class="title ss-m-t-16 ss-m-l-20 ss-flex">优惠</view>
 			<view class="titleLi">促销</view>
-			<scroll-view class="model-content" scroll-y :scroll-with-animation="false"
-				:enable-back-to-top="true">
+			<scroll-view class="model-content" scroll-y :scroll-with-animation="false" :enable-back-to-top="true">
 				<view class="actBox" v-for="item in state.activityInfo" :key="item.id">
 					<view class="boxCont ss-flex ss-col-top ss-m-b-40" @tap="onGoodsList(item)">
-						<view class="model-content-tag ss-flex ss-row-center">{{item.name}}</view>
+						<view class="model-content-tag ss-flex ss-row-center">{{item.typeName}}</view>
 						<view class="model-content-title">
 							<view class="contBu" v-for="rule in state.activityMap[item.id]?.rules" :key="rule">
 								{{ formatRewardActivityRule(state.activityMap[item.id], rule) }}
 							</view>
 							<view class="ss-m-b-24 cotBu-txt">
-								2024.08.05-2025.10.10
+								{{formatDateRange(item.startTime,item.endTime)}}
 							</view>
 						</view>
 						<text class="cicon-forward" />
@@ -22,13 +21,12 @@
 				</view>
 			</scroll-view>
 			<view class="titleLi">可领优惠券</view>
-			<scroll-view class="model-content" scroll-y :scroll-with-animation="false"
-				:enable-back-to-top="true">
+			<scroll-view class="model-content" scroll-y :scroll-with-animation="false" :enable-back-to-top="true">
 				<view class="actBox" v-for="item in state.couponInfo" :key="item.id">
 					<view class="boxCont ss-flex ss-col-top ss-m-b-40">
 						<view class="model-content-tag2">
 							<view class="usePrice">
-							￥{{fen2yuan(item.discountPrice)}}
+								￥{{fen2yuan(item.discountPrice)}}
 							</view>
 							<view class="impose">
 								满￥{{fen2yuan(item.usePrice)}}可用
@@ -39,7 +37,7 @@
 								{{item.name}}
 							</view>
 							<view class="ss-m-b-24 cotBu-txt">
-								2024.08.05-2025.10.10
+								{{item.validityType==1?formatDateRange(item.startTime,item.endTime) : '领取后'+item.fixedStartTerm+'-'+item.fixedEndTerm +'天可用'}}
 							</view>
 						</view>
 						<view class="coupon" @click.stop="getBuy(item.id)" v-if="item.canTake">
@@ -63,7 +61,9 @@
 	} from 'vue';
 	import RewardActivityApi from '@/sheep/api/promotion/rewardActivity';
 	import {
-		formatRewardActivityRule,fen2yuan
+		formatRewardActivityRule,
+		fen2yuan,
+		formatDateRange
 	} from '@/sheep/hooks/useGoods';
 	const props = defineProps({
 		modelValue: {
@@ -79,7 +79,7 @@
 	const state = reactive({
 		activityInfo: computed(() => props.modelValue.activityInfo),
 		activityMap: {},
-		couponInfo:computed(() => props.modelValue.couponInfo)
+		couponInfo: computed(() => props.modelValue.couponInfo)
 	});
 	console.log('shuju', state)
 	watch(
@@ -98,10 +98,11 @@
 			}
 		},
 	);
- // 领取优惠劵
-  const getBuy = (id) => {
-    emits('get', id);
-  };
+	// 领取优惠劵
+	const getBuy = (id) => {
+		emits('get', id);
+	};
+
 	function onGoodsList(e) {
 		sheep.$router.go('/pages/activity/index', {
 			activityId: e.id,
@@ -122,7 +123,7 @@
 	}
 
 	.model-content {
-		height:fit-content;
+		height: fit-content;
 		max-height: 350rpx;
 		padding: 0 20rpx;
 		box-sizing: border-box;
@@ -137,11 +138,12 @@
 			width: 200rpx;
 			height: 150rpx;
 			text-align: center;
-			
+
 			// border-radius: 5rpx;
 		}
+
 		.model-content-title {
-			width: 470rpx;
+			width: 450rpx;
 			height: 150rpx;
 			font-size: 26rpx;
 			font-weight: 500;
@@ -157,10 +159,11 @@
 	}
 
 	// 新增的
-	.titleLi{
-		margin:10rpx 0 10rpx 20rpx;
+	.titleLi {
+		margin: 10rpx 0 10rpx 20rpx;
 		font-size: 26rpx;
 	}
+
 	.actBox {
 		width: 700rpx;
 		height: 150rpx;
@@ -184,12 +187,14 @@
 		text-overflow: ellipsis;
 		-o-text-overflow: ellipsis;
 	}
-	.cotBu-txt{
+
+	.cotBu-txt {
 		height: 70rpx;
 		line-height: 70rpx;
 		font-size: 25rpx;
 		color: #999999;
 	}
+
 	.model-content-tag2 {
 		font-size: 35rpx;
 		font-weight: 500;
@@ -198,19 +203,22 @@
 		height: 150rpx;
 		text-align: center;
 	}
-	.usePrice{
+
+	.usePrice {
 		width: 200rpx;
 		height: 90rpx;
 		line-height: 100rpx;
 		// background-color: red;
 	}
-	.impose{
+
+	.impose {
 		width: 200rpx;
 		height: 50rpx;
 		// line-height: 75rpx;
 		font-size: 23rpx;
 		// background-color: gold;
 	}
+
 	.model-content-title2 {
 		width: 330rpx;
 		height: 150rpx;
@@ -219,7 +227,8 @@
 		color: #333333;
 		overflow: hidden;
 	}
-	.coupon{
+
+	.coupon {
 		width: 150rpx;
 		height: 50rpx;
 		line-height: 50rpx;
@@ -229,7 +238,8 @@
 		text-align: center;
 		font-size: 25rpx;
 	}
-	.coupon2{
+
+	.coupon2 {
 		width: 150rpx;
 		height: 50rpx;
 		line-height: 50rpx;
