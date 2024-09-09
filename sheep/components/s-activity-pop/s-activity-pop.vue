@@ -5,15 +5,61 @@
 			<view class="title ss-m-t-16 ss-m-l-20 ss-flex">优惠</view>
 			<view class="titleLi">促销</view>
 			<scroll-view class="model-content" scroll-y :scroll-with-animation="false" :enable-back-to-top="true">
-				<view class="actBox" v-for="item in state.activityInfo" :key="item.id">
-					<view class="boxCont ss-flex ss-col-top ss-m-b-40" @tap="onGoodsList(item)">
-						<view class="model-content-tag ss-flex ss-row-center">{{item.typeName}}</view>
+				<view class="actBox">
+					<view class="boxCont ss-flex ss-col-top ss-m-b-40" @tap="onGoodsList(state.activityInfo[0])">
+						<view class="model-content-tag ss-flex ss-row-center">满减</view>
 						<view class="model-content-title">
-							<view class="contBu" v-for="rule in state.activityMap[item.id]?.rules" :key="rule">
-								{{ formatRewardActivityRule(state.activityMap[item.id], rule) }}
+							<view class="contBu">
+								<text v-for="(item,index) in state.activityMap[state.activityInfo[0]?.id]?.reduc"
+									:key="index">满{{fen2yuan(item.discountPrice)}}元减{{fen2yuan(item.limit)}}元;</text>
 							</view>
 							<view class="ss-m-b-24 cotBu-txt">
-								{{formatDateRange(item.startTime,item.endTime)}}
+								{{formatDateRange(state.activityInfo[0]?.startTime,state.activityInfo[0]?.endTime)}}
+							</view>
+						</view>
+						<text class="cicon-forward" />
+					</view>
+				</view>
+				<view class="actBox">
+					<view class="boxCont ss-flex ss-col-top ss-m-b-40" @tap="onGoodsList(state.activityInfo[0])">
+						<view class="model-content-tag ss-flex ss-row-center">包邮</view>
+						<view class="model-content-title">
+							<view class="contBu">
+								<text v-for="(item,index) in state.activityMap[state.activityInfo[0]?.id]?.ship"
+									:key="index" v-show="item.bull">满{{fen2yuan(item.discountPrice)}}元包邮;</text>
+							</view>
+							<view class="ss-m-b-24 cotBu-txt">
+								{{formatDateRange(state.activityInfo[0]?.startTime,state.activityInfo[0]?.endTime)}}
+							</view>
+						</view>
+						<text class="cicon-forward" />
+					</view>
+				</view>
+				<view class="actBox">
+					<view class="boxCont ss-flex ss-col-top ss-m-b-40" @tap="onGoodsList(state.activityInfo[0])">
+						<view class="model-content-tag ss-flex ss-row-center">送积分</view>
+						<view class="model-content-title">
+							<view class="contBu">
+								<text v-for="(item,index) in state.activityMap[state.activityInfo[0]?.id]?.scor"
+									:key="index" v-show="item.bull">满{{fen2yuan(item.discountPrice)}}元送{{item.value}}积分;</text>
+							</view>
+							<view class="ss-m-b-24 cotBu-txt">
+								{{formatDateRange(state.activityInfo[0]?.startTime,state.activityInfo[0]?.endTime)}}
+							</view>
+						</view>
+						<text class="cicon-forward" />
+					</view>
+				</view>
+				<view class="actBox">
+					<view class="boxCont ss-flex ss-col-top ss-m-b-40" @tap="onGoodsList(state.activityInfo[0])">
+						<view class="model-content-tag ss-flex ss-row-center">送优惠券</view>
+						<view class="model-content-title">
+							<view class="contBu">
+								<text v-for="(item,index) in state.activityMap[state.activityInfo[0]?.id]?.cou"
+									:key="index" v-show="item.bull">满{{fen2yuan(item.discountPrice)}}元送{{item.value}}张优惠券;</text>
+							</view>
+							<view class="ss-m-b-24 cotBu-txt">
+								{{formatDateRange(state.activityInfo[0]?.startTime,state.activityInfo[0]?.endTime)}}
 							</view>
 						</view>
 						<text class="cicon-forward" />
@@ -61,9 +107,9 @@
 	} from 'vue';
 	import RewardActivityApi from '@/sheep/api/promotion/rewardActivity';
 	import {
-		formatRewardActivityRule,
 		fen2yuan,
-		formatDateRange
+		formatDateRange,
+		handActitList
 	} from '@/sheep/hooks/useGoods';
 	const props = defineProps({
 		modelValue: {
@@ -92,7 +138,8 @@
 						if (res.code !== 0) {
 							return;
 						}
-						state.activityMap[activity.id] = res.data;
+						state.activityMap[activity.id] = handActitList(res.data.rules);
+						console.log('最终数据', state)
 					})
 				});
 			}

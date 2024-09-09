@@ -13,6 +13,8 @@
 						<view class="ss-flex">
 							<view class="price-text">
 								{{ fen2yuan( state.selectedSku.price || goodsInfo.price) }}
+								<text class="iconBox" v-if="state.selectedSku.type == 6">会员价</text>
+								<text class="iconBox" v-if="state.selectedSku.type == 4">限时优惠</text>
 							</view>
 						</view>
 						<view class="stock-text ss-m-l-20">
@@ -96,6 +98,7 @@
 		() => state.selectedSku,
 		(newVal) => {
 			emits('change', newVal);
+			console.log('选中的sku信息',state.selectedSku)
 		}, {
 			immediate: true, // 立即执行
 			deep: true, // 深度监听
@@ -402,5 +405,14 @@
 				}
 			}
 		}
+	}
+	.iconBox {
+		width: fit-content;
+		height: fit-content;
+		padding: 2rpx 10rpx;
+		background-color: rgb(255, 242, 241);
+		color: #ff2621;
+		font-size: 24rpx;
+		margin-left: 5rpx;
 	}
 </style>

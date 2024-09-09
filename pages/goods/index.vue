@@ -146,7 +146,8 @@
 		formatSales,
 		formatGoodsSwiper,
 		fen2yuan,
-		handList
+		handList,
+		handListPrice
 	} from '@/sheep/hooks/useGoods';
 	import detailNavbar from './components/detail/detail-navbar.vue';
 	import detailCellSku from './components/detail/detail-cell-sku.vue';
@@ -185,7 +186,14 @@
 
 	// 规格变更
 	function onSkuChange(e) {
-		state.selectedSku = e;
+		console.log('传来的规格改变',e)
+		if(e.type == 4){
+			settleData.value = e
+			setShow.value = true
+		}else{
+			state.selectedSku = e;
+			setShow.value = false
+		}
 	}
 
 	// 添加购物车
@@ -271,21 +279,23 @@
 	async function getSettlementByIds(ids) {
 	  const { data } = await SpuApi.getSettlementProduct(ids);
 	  settleData.value = handle(data)
-	  console.log('结算信息',data)
 	  console.log('处理后数据',settleData.value)
+	  state.goodsInfo.skus = handListPrice(state.goodsInfo.skus,data[0].skus)
+	  console.log('要传递的数据',state.goodsInfo)
 	}
 	//判断是否有限时折扣信息
 	function handle(array){
 		let setList = {}
-		array.forEach(item => {
-			item.skus.forEach(items => {
-				if(items.type == 4){
-					setShow.value = true
-					setList = items
-					return;
-				}
-			})
-		})
+		array.some(item => {
+		  return item.skus.some(items => {
+		    if (items.type === 4) {
+		      setShow.value = true;
+		      setList = items;
+		      return true; // 返回true以结束some循环
+		    }
+		    return false; // 继续遍历
+		  });
+		});
 		// 将库存信息加入
 		state.goodsInfo.skus.forEach(item =>{
 			if(item.id == setList.skuId){
