@@ -63,7 +63,7 @@
       default() {},
     }
   });
-  const emits = defineEmits(['update:modelValue']);
+  const emits = defineEmits(['update:modelValue','change']);
 
   // computed 解决父子组件双向数据同步
   const state = computed({
@@ -106,12 +106,14 @@
       if (state.value.deliveryType === 2){
         state.value.pickUpInfo = addressInfo;
       }
+      emits('change')
     }
   }
 
   // 收货方式切换
   const switchDeliveryType = (type) =>{
     state.value.deliveryType = type;
+    emits('change')
   }
 </script>
 

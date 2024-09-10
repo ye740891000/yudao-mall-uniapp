@@ -1,7 +1,7 @@
 <template>
   <s-layout title="确认订单">
     <!-- 头部地址选择【配送地址】【自提地址】 -->
-    <AddressSelection v-model="addressState" />
+    <AddressSelection v-model="addressState" @change="getOrderInfo()"/>
 
     <!-- 商品信息 -->
     <view class="order-card-box ss-m-b-14">
