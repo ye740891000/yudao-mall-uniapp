@@ -447,6 +447,7 @@ export function handListPrice(array,array2) {
 	  // 遍历 array 数组并更新 price 和 type
 	  array.forEach(item => {
 	    if (array2Map[item.id]) {
+		  item.oldPrice = item.price
 	      // 如果在 array2Map 中找到了对应的 skuId（即 id）
 	      item.price = array2Map[item.id].price;
 	      item.type = array2Map[item.id].type;

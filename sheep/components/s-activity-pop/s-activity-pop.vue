@@ -3,69 +3,73 @@
 	<su-popup :show="show" type="bottom" round="20" @close="emits('close')" showClose>
 		<view class="model-box">
 			<view class="title ss-m-t-16 ss-m-l-20 ss-flex">优惠</view>
-			<view class="titleLi">促销</view>
-			<scroll-view class="model-content" scroll-y :scroll-with-animation="false" :enable-back-to-top="true">
-				<view class="actBox">
-					<view class="boxCont ss-flex ss-col-top ss-m-b-40" @tap="onGoodsList(state.activityInfo[0])">
-						<view class="model-content-tag ss-flex ss-row-center">满减</view>
-						<view class="model-content-title">
-							<view class="contBu">
-								<text v-for="(item,index) in state.activityMap[state.activityInfo[0]?.id]?.reduc"
-									:key="index">满{{fen2yuan(item.discountPrice)}}元减{{fen2yuan(item.limit)}}元;</text>
+			<view v-if="state.activityMap.length">
+				<view class="titleLi">促销</view>
+				<scroll-view class="model-content" scroll-y :scroll-with-animation="false" :enable-back-to-top="true">
+					<view class="actBox">
+						<view class="boxCont ss-flex ss-col-top ss-m-b-40" @tap="onGoodsList(state.activityInfo[0])">
+							<view class="model-content-tag ss-flex ss-row-center">满减</view>
+							<view class="model-content-title">
+								<view class="contBu">
+									<text v-for="(item,index) in state.activityMap[state.activityInfo[0]?.id]?.reduc"
+										:key="index">满{{fen2yuan(item.discountPrice)}}元减{{fen2yuan(item.limit)}}元;</text>
+								</view>
+								<view class="ss-m-b-24 cotBu-txt">
+									{{formatDateRange(state.activityInfo[0]?.startTime,state.activityInfo[0]?.endTime)}}
+								</view>
 							</view>
-							<view class="ss-m-b-24 cotBu-txt">
-								{{formatDateRange(state.activityInfo[0]?.startTime,state.activityInfo[0]?.endTime)}}
-							</view>
+							<text class="cicon-forward" />
 						</view>
-						<text class="cicon-forward" />
 					</view>
-				</view>
-				<view class="actBox">
-					<view class="boxCont ss-flex ss-col-top ss-m-b-40" @tap="onGoodsList(state.activityInfo[0])">
-						<view class="model-content-tag ss-flex ss-row-center">包邮</view>
-						<view class="model-content-title">
-							<view class="contBu">
-								<text v-for="(item,index) in state.activityMap[state.activityInfo[0]?.id]?.ship"
-									:key="index" v-show="item.bull">满{{fen2yuan(item.discountPrice)}}元包邮;</text>
+					<view class="actBox">
+						<view class="boxCont ss-flex ss-col-top ss-m-b-40" @tap="onGoodsList(state.activityInfo[0])">
+							<view class="model-content-tag ss-flex ss-row-center">包邮</view>
+							<view class="model-content-title">
+								<view class="contBu">
+									<text v-for="(item,index) in state.activityMap[state.activityInfo[0]?.id]?.ship"
+										:key="index" v-show="item.bull">满{{fen2yuan(item.discountPrice)}}元包邮;</text>
+								</view>
+								<view class="ss-m-b-24 cotBu-txt">
+									{{formatDateRange(state.activityInfo[0]?.startTime,state.activityInfo[0]?.endTime)}}
+								</view>
 							</view>
-							<view class="ss-m-b-24 cotBu-txt">
-								{{formatDateRange(state.activityInfo[0]?.startTime,state.activityInfo[0]?.endTime)}}
-							</view>
+							<text class="cicon-forward" />
 						</view>
-						<text class="cicon-forward" />
 					</view>
-				</view>
-				<view class="actBox">
-					<view class="boxCont ss-flex ss-col-top ss-m-b-40" @tap="onGoodsList(state.activityInfo[0])">
-						<view class="model-content-tag ss-flex ss-row-center">送积分</view>
-						<view class="model-content-title">
-							<view class="contBu">
-								<text v-for="(item,index) in state.activityMap[state.activityInfo[0]?.id]?.scor"
-									:key="index" v-show="item.bull">满{{fen2yuan(item.discountPrice)}}元送{{item.value}}积分;</text>
+					<view class="actBox">
+						<view class="boxCont ss-flex ss-col-top ss-m-b-40" @tap="onGoodsList(state.activityInfo[0])">
+							<view class="model-content-tag ss-flex ss-row-center">送积分</view>
+							<view class="model-content-title">
+								<view class="contBu">
+									<text v-for="(item,index) in state.activityMap[state.activityInfo[0]?.id]?.scor"
+										:key="index"
+										v-show="item.bull">满{{fen2yuan(item.discountPrice)}}元送{{item.value}}积分;</text>
+								</view>
+								<view class="ss-m-b-24 cotBu-txt">
+									{{formatDateRange(state.activityInfo[0]?.startTime,state.activityInfo[0]?.endTime)}}
+								</view>
 							</view>
-							<view class="ss-m-b-24 cotBu-txt">
-								{{formatDateRange(state.activityInfo[0]?.startTime,state.activityInfo[0]?.endTime)}}
-							</view>
+							<text class="cicon-forward" />
 						</view>
-						<text class="cicon-forward" />
 					</view>
-				</view>
-				<view class="actBox">
-					<view class="boxCont ss-flex ss-col-top ss-m-b-40" @tap="onGoodsList(state.activityInfo[0])">
-						<view class="model-content-tag ss-flex ss-row-center">送优惠券</view>
-						<view class="model-content-title">
-							<view class="contBu">
-								<text v-for="(item,index) in state.activityMap[state.activityInfo[0]?.id]?.cou"
-									:key="index" v-show="item.bull">满{{fen2yuan(item.discountPrice)}}元送{{item.value}}张优惠券;</text>
+					<view class="actBox">
+						<view class="boxCont ss-flex ss-col-top ss-m-b-40" @tap="onGoodsList(state.activityInfo[0])">
+							<view class="model-content-tag ss-flex ss-row-center">送优惠券</view>
+							<view class="model-content-title">
+								<view class="contBu">
+									<text v-for="(item,index) in state.activityMap[state.activityInfo[0]?.id]?.cou"
+										:key="index"
+										v-show="item.bull">满{{fen2yuan(item.discountPrice)}}元送{{item.value}}张优惠券;</text>
+								</view>
+								<view class="ss-m-b-24 cotBu-txt">
+									{{formatDateRange(state.activityInfo[0]?.startTime,state.activityInfo[0]?.endTime)}}
+								</view>
 							</view>
-							<view class="ss-m-b-24 cotBu-txt">
-								{{formatDateRange(state.activityInfo[0]?.startTime,state.activityInfo[0]?.endTime)}}
-							</view>
+							<text class="cicon-forward" />
 						</view>
-						<text class="cicon-forward" />
 					</view>
-				</view>
-			</scroll-view>
+				</scroll-view>
+			</view>
 			<view class="titleLi">可领优惠券</view>
 			<scroll-view class="model-content" scroll-y :scroll-with-animation="false" :enable-back-to-top="true">
 				<view class="actBox" v-for="item in state.couponInfo" :key="item.id">
@@ -83,7 +87,7 @@
 								{{item.name}}
 							</view>
 							<view class="ss-m-b-24 cotBu-txt">
-								{{item.validityType==1?formatDateRange(item.startTime,item.endTime) : '领取后'+item.fixedStartTerm+'-'+item.fixedEndTerm +'天可用'}}
+								{{item.validityType==1?formatDateRange(item.validStartTime,item.validEndTime) : '领取后'+item.fixedStartTerm+'-'+item.fixedEndTerm +'天可用'}}
 							</view>
 						</view>
 						<view class="coupon" @click.stop="getBuy(item.id)" v-if="item.canTake">

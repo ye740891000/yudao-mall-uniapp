@@ -13,10 +13,18 @@
 					:style="[{ color: titleColor, width: titleWidth ? titleWidth + 'rpx' : '' }]">
 					{{ data.title || data.name }}
 				</view>
+				<!-- 这里是新加的会员价和限时优惠 -->
+				<view class="iconBox" v-if="data.discountPrice || data.vipPrice || data.reward">
+					<view class="card" v-if="iconShow">{{iconShow}}</view>
+					<view class="card2" v-if="data.reward">{{data.reward.rewardActivity}}</view>
+				</view>
+				<!-- 这里是新加的会员价和限时优惠结束 -->
 				<view v-if="goodsFields.price?.show" class="xs-goods-price font-OPPOSANS"
 					:style="[{ color: goodsFields.price.color }]">
 					<text class="price-unit ss-font-24">{{ priceUnit }}</text>
-					{{ isArray(data.price) ? fen2yuan(data.price[0]) : fen2yuan(data.price) }}
+					<text v-if="iconShow=='限时优惠'">{{fen2yuan(data.discountPrice)}}</text>
+					<text v-else-if="iconShow=='会员价'">{{fen2yuan(data.vipPrice)}}</text>
+					<text v-else>{{ isArray(data.price) ? fen2yuan(data.price[0]) : fen2yuan(data.price) }}</text>
 				</view>
 			</view>
 		</view>
@@ -34,10 +42,18 @@
 					class="sm-goods-title ss-line-1 ss-m-b-16">
 					{{ data.title || data.name }}
 				</view>
+				<!-- 这里是新加的会员价和限时优惠 -->
+				<view class="iconBox" v-if="data.discountPrice || data.vipPrice || data.reward">
+					<view class="card" v-if="iconShow">{{iconShow}}</view>
+					<view class="card2" v-if="data.reward">{{data.reward.rewardActivity}}</view>
+				</view>
+				<!-- 这里是新加的会员价和限时优惠结束 -->
 				<view v-if="goodsFields.price?.show" class="sm-goods-price font-OPPOSANS"
 					:style="[{ color: goodsFields.price.color }]">
 					<text class="price-unit ss-font-24">{{ priceUnit }}</text>
-					{{ isArray(data.price) ? fen2yuan(data.price[0]) : fen2yuan(data.price) }}
+					<text v-if="iconShow=='限时优惠'">{{fen2yuan(data.discountPrice)}}</text>
+					<text v-else-if="iconShow=='会员价'">{{fen2yuan(data.vipPrice)}}</text>
+					<text v-else>{{ isArray(data.price) ? fen2yuan(data.price[0]) : fen2yuan(data.price) }}</text>
 				</view>
 			</view>
 		</view>
@@ -131,6 +147,12 @@
 							</view>
 						</view>
 					</slot>
+					<!-- 这里是新加的会员价和限时优惠 -->
+					<view class="iconBox" v-if="data.discountPrice || data.vipPrice || data.reward">
+						<view class="card" v-if="iconShow">{{iconShow}}</view>
+						<view class="card2" v-if="data.reward">{{data.reward.rewardActivity}}</view>
+					</view>
+					<!-- 这里是新加的会员价和限时优惠结束 -->
 					<view class="ss-flex ss-col-bottom ss-m-t-10">
 						<view v-if="goodsFields.price?.show"
 							class="lg-goods-price ss-m-r-12 ss-flex ss-col-bottom font-OPPOSANS"
@@ -143,7 +165,9 @@
                 (data.original_price > 0 || data.marketPrice > 0)
               " class="goods-origin-price ss-flex ss-col-bottom font-OPPOSANS" :style="[{ color: originPriceColor }]">
 							<text class="price-unit ss-font-20">{{ priceUnit }}</text>
-							<view class="ss-m-l-8">{{ fen2yuan(data.marketPrice) }}</view>
+							<text v-if="iconShow=='限时优惠'">{{fen2yuan(data.discountPrice)}}</text>
+							<text v-else-if="iconShow=='会员价'">{{fen2yuan(data.vipPrice)}}</text>
+							<text v-else>{{ isArray(data.price) ? fen2yuan(data.price[0]) : fen2yuan(data.price) }}</text>
 						</view>
 					</view>
 					<view class="ss-m-t-8 ss-flex ss-col-center ss-flex-wrap">
