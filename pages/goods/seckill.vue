@@ -266,6 +266,7 @@
     });
 
     state.skeletonLoading = false;
+	console.log('shuju',state)
   };
 
   onLoad((options) => {
