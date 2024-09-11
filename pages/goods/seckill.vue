@@ -226,7 +226,7 @@
     const { data } = await SeckillApi.getSeckillActivity(id);
     activity.value = data;
     timeStatusEnum.value = getTimeStatusEnum(activity.startTime, activity.endTime);
-
+    state.percent = 100 - data.stock / data.totalStock * 100;
     // 查询商品
     await getSpu(data.spuId);
   };
