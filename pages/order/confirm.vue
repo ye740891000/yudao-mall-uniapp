@@ -106,11 +106,11 @@
             </text>
             <text
               class="item-value"
-              :class="state.couponInfo.length > 0 ? 'text-red' : 'text-disabled'"
+              :class="couponNumber > 0 ? 'text-red' : 'text-disabled'"
               v-else
             >
               {{
-                state.couponInfo.length > 0 ? state.couponInfo.length + ' 张可用' : '暂无可用优惠券'
+                couponNumber > 0 ? couponNumber + ' 张可用' : '暂无可用优惠券'
               }}
             </text>
             <text class="_icon-forward item-icon" />
@@ -314,6 +314,7 @@
   }
 
   // 获取可用优惠券
+  let couponNumber = ref(0)
   async function getCoupons() {
     const { code, data } = await CouponApi.getMatchCouponList(
       state.orderInfo.price.payPrice,
@@ -323,6 +324,7 @@
     );
     if (code === 0) {
       state.couponInfo = data;
+	  couponNumber.value =  state.couponInfo.filter(item => item.match).length;
     }
   }
 
