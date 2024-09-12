@@ -3,7 +3,7 @@
 	<su-popup :show="show" type="bottom" round="20" @close="emits('close')" showClose>
 		<view class="model-box">
 			<view class="title ss-m-t-16 ss-m-l-20 ss-flex">优惠</view>
-			<view v-if="state.activityMap.length">
+			<view v-if="state.activityMap[state.activityInfo[0]?.id]?.reduc">
 				<view class="titleLi">促销</view>
 				<scroll-view class="model-content" scroll-y :scroll-with-animation="false" :enable-back-to-top="true">
 					<view class="actBox">

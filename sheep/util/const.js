@@ -100,6 +100,7 @@ export const WxaSubscribeTemplate = {
 
 export const getTimeStatusEnum = (startTime, endTime) => {
     const now = dayjs();
+	console.log('处理的数据',now,startTime,endTime)
     if (now.isBefore(startTime)) {
         return TimeStatusEnum.WAIT_START;
     } else if (now.isAfter(endTime)) {

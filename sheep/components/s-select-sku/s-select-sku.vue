@@ -124,6 +124,7 @@
 
 	// 加入购物车
 	function onAddCart() {
+		console.log('购物车',state.selectedSku)
 		if (state.selectedSku.id <= 0) {
 			sheep.$helper.toast('请选择规格');
 			return;

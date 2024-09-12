@@ -207,7 +207,7 @@
 
 	// 立即购买
 	function onBuy(e) {
-		if (!state.selectedSku.id) {
+		if (!e.id) {
 			sheep.$helper.toast('请选择商品规格');
 			return;
 		}
@@ -536,7 +536,7 @@
 	}
 
 	.disContT1 {
-		width: 300rpx;
+		width: 400rpx;
 		height: 50rpx;
 		// background-color: green;
 		display: flex;
@@ -545,10 +545,10 @@
 	}
 
 	.disContT2 {
-		width: 300rpx;
+		width: 200rpx;
 		height: 50rpx;
 		line-height: 50rpx;
-		// background-color: green;
+		// background-color: gold;
 		font-size: 30rpx;
 		text-align: end;
 		color: white;
