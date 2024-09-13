@@ -307,6 +307,18 @@
 						"title": "编辑地址"
 					}
 				},
+                {
+                  "path": "goods_details_store/index",
+                  "style": {
+                    "navigationBarTitleText": "自提门店"
+                  },
+                  "meta": {
+                    "auth": true,
+                    "sync": true,
+                    "title": "地址管理",
+                    "group": "用户中心"
+                  }
+                },
 				{
 					"path": "wallet/money",
 					"style": {
@@ -628,6 +640,36 @@
 						"sync": true,
 						"title": "秒杀活动",
 						"group": "营销活动"
+					}
+				}
+			]
+		},
+		{
+			"root": "pages/bargain",
+			"pages": [
+				{
+					"path": "index",
+					"style": {
+						"navigationBarTitleText": "砍价"
+					},
+					"meta": {
+						"auth": false,
+						"sync": true,
+						"title": "砍价详情",
+						"group": "砍价"
+					}
+				},
+				{
+					"path" : "details/details",
+					"style" : 
+					{
+						"navigationBarTitleText" : "砍价详情"
+					},
+					"meta": {
+						"auth": false,
+						"sync": true,
+						"title": "砍价详情",
+						"group": "砍价"
 					}
 				}
 			]

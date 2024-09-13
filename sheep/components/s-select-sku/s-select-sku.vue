@@ -1,7 +1,7 @@
 <template>
 	<!-- 规格弹窗 -->
 	<su-popup :show="show" round="10" @close="emits('close')">
-    <!-- SKU 信息 -->
+		<!-- SKU 信息 -->
 		<view class="ss-modal-box bg-white ss-flex-col">
 			<view class="modal-header ss-flex ss-col-center">
 				<view class="header-left ss-m-r-30">
@@ -13,6 +13,10 @@
 						<view class="ss-flex">
 							<view class="price-text">
 								{{ fen2yuan( state.selectedSku.price || goodsInfo.price) }}
+								<text v-if="state.selectedSku.type == 6"><text class="iconBox">会员价</text><text
+										class="origin-price-text">{{fen2yuan(state.selectedSku.oldPrice)}}</text></text>
+								<text v-if="state.selectedSku.type == 4"><text class="iconBox">限时优惠</text><text
+										class="origin-price-text">{{fen2yuan(state.selectedSku.oldPrice)}}</text></text>
 							</view>
 						</view>
 						<view class="stock-text ss-m-l-20">
@@ -22,7 +26,7 @@
 				</view>
 			</view>
 
-      <!-- 属性选择 -->
+			<!-- 属性选择 -->
 			<view class="modal-content ss-flex-1">
 				<scroll-view scroll-y="true" class="modal-content-scroll" @touchmove.stop>
 					<view class="sku-item ss-m-b-20" v-for="property in propertyList" :key="property.id">
@@ -43,12 +47,12 @@
 					<view class="buy-num-box ss-flex ss-col-center ss-row-between ss-m-b-40">
 						<view class="label-text">购买数量</view>
 						<su-number-box :min="1" :max="state.selectedSku.stock" :step="1"
-                           v-model="state.selectedSku.goods_num" @change="onNumberChange($event)" />
+							v-model="state.selectedSku.goods_num" @change="onNumberChange($event)" />
 					</view>
 				</scroll-view>
 			</view>
 
-      <!-- 操作区 -->
+			<!-- 操作区 -->
 			<view class="modal-footer border-top">
 				<view class="buy-box ss-flex ss-col-center ss-flex ss-col-center ss-row-center">
 					<button class="ss-reset-button add-btn ui-Shadow-Main" @tap="onAddCart">加入购物车</button>
@@ -60,9 +64,17 @@
 </template>
 
 <script setup>
-	import { computed, reactive, watch } from 'vue';
+	import {
+		computed,
+		reactive,
+		watch
+	} from 'vue';
 	import sheep from '@/sheep';
-  import { formatStock, convertProductPropertyList, fen2yuan } from '@/sheep/hooks/useGoods';
+	import {
+		formatStock,
+		convertProductPropertyList,
+		fen2yuan
+	} from '@/sheep/hooks/useGoods';
 
 	const emits = defineEmits(['change', 'addCart', 'buy', 'close']);
 	const props = defineProps({
@@ -82,13 +94,12 @@
 	});
 
 	const propertyList = convertProductPropertyList(props.goodsInfo.skus);
-
 	// SKU 列表
 	const skuList = computed(() => {
 		let skuPrices = props.goodsInfo.skus;
-    for (let price of skuPrices) {
-      price.value_id_array = price.properties.map((item) => item.valueId)
-    }
+		for (let price of skuPrices) {
+			price.value_id_array = price.properties.map((item) => item.valueId)
+		}
 		return skuPrices;
 	});
 
@@ -102,43 +113,43 @@
 		},
 	);
 
-  // 输入框改变数量
-  function onNumberChange(e) {
-    if (e === 0) return;
-    if (state.selectedSku.goods_num === e) return;
-    state.selectedSku.goods_num = e;
-  }
-
-  // 加入购物车
-	function onAddCart() {
-		if (state.selectedSku.id <= 0) {
-      sheep.$helper.toast('请选择规格');
-      return;
-		}
-    if (state.selectedSku.stock <= 0) {
-      sheep.$helper.toast('库存不足');
-      return;
-    }
-
-    emits('addCart', state.selectedSku);
+	// 输入框改变数量
+	function onNumberChange(e) {
+		if (e === 0) return;
+		if (state.selectedSku.goods_num === e) return;
+		state.selectedSku.goods_num = e;
 	}
 
-  // 立即购买
+	// 加入购物车
+	function onAddCart() {
+		if (state.selectedSku.id <= 0) {
+			sheep.$helper.toast('请选择规格');
+			return;
+		}
+		if (state.selectedSku.stock <= 0) {
+			sheep.$helper.toast('库存不足');
+			return;
+		}
+
+		emits('addCart', state.selectedSku);
+	}
+
+	// 立即购买
 	function onBuy() {
-    if (state.selectedSku.id <= 0) {
-      sheep.$helper.toast('请选择规格');
-      return;
-    }
-    if (state.selectedSku.stock <= 0) {
-      sheep.$helper.toast('库存不足');
-      return;
-    }
-    emits('buy', state.selectedSku);
+		if (state.selectedSku.id <= 0) {
+			sheep.$helper.toast('请选择规格');
+			return;
+		}
+		if (state.selectedSku.stock <= 0) {
+			sheep.$helper.toast('库存不足');
+			return;
+		}
+		emits('buy', state.selectedSku);
 	}
 
 	// 改变禁用状态：计算每个 property 属性值的按钮，是否禁用
 	function changeDisabled(isChecked = false, propertyId = 0, valueId = 0) {
-    let newSkus = []; // 所有可以选择的 sku 数组
+		let newSkus = []; // 所有可以选择的 sku 数组
 		if (isChecked) {
 			// 情况一：选中 property
 			// 获得当前点击选中 property 的、所有可用 SKU
@@ -171,18 +182,18 @@
 			// 循环去除当前已选择的 value 属性值 id
 			state.currentPropertyArray.forEach((currentPropertyId) => {
 				if (currentPropertyId.toString() !== '') {
-          return;
+					return;
 				}
-        // currentPropertyId 为空是反选 填充的
-        let index = noChooseValueIds.indexOf(currentPropertyId);
-        if (index >= 0) {
-          // currentPropertyId 存在于 noChooseValueIds
-          noChooseValueIds.splice(index, 1);
-        }
+				// currentPropertyId 为空是反选 填充的
+				let index = noChooseValueIds.indexOf(currentPropertyId);
+				if (index >= 0) {
+					// currentPropertyId 存在于 noChooseValueIds
+					noChooseValueIds.splice(index, 1);
+				}
 			});
 		}
 
-    // 当前已选择的 property 数组
+		// 当前已选择的 property 数组
 		let choosePropertyIds = [];
 		if (!isChecked) {
 			// 当前已选择的 property
@@ -197,15 +208,16 @@
 			choosePropertyIds = [propertyId];
 		}
 
-    for (let propertyIndex in propertyList) {
+		for (let propertyIndex in propertyList) {
 			// 当前点击的 property、或者取消选择时候，已选中的 property 不进行处理
 			if (choosePropertyIds.indexOf(propertyList[propertyIndex]['id']) >= 0) {
 				continue;
 			}
-      // 如果当前 property id 不存在于有库存的 SKU 中，则禁用
-      for (let valueIndex in propertyList[propertyIndex]['values']) {
+			// 如果当前 property id 不存在于有库存的 SKU 中，则禁用
+			for (let valueIndex in propertyList[propertyIndex]['values']) {
 				propertyList[propertyIndex]['values'][valueIndex]['disabled'] =
-          noChooseValueIds.indexOf(propertyList[propertyIndex]['values'][valueIndex]['id']) < 0; // true 禁用 or false 不禁用
+					noChooseValueIds.indexOf(propertyList[propertyIndex]['values'][valueIndex]['id']) <
+					0; // true 禁用 or false 不禁用
 			}
 		}
 	}
@@ -217,8 +229,8 @@
 			if (sku.stock <= 0) {
 				continue;
 			}
-      let isOk = true;
-      state.currentPropertyArray.forEach((propertyId) => {
+			let isOk = true;
+			state.currentPropertyArray.forEach((propertyId) => {
 				// propertyId 不为空，并且，这个 条 sku 没有被选中，则排除
 				if (propertyId.toString() !== '' && sku.value_id_array.indexOf(propertyId) < 0) {
 					isOk = false;
@@ -244,7 +256,7 @@
 			state.currentPropertyArray[propertyId] = valueId;
 		}
 
-    // 选中的 property 大类
+		// 选中的 property 大类
 		let choosePropertyId = [];
 		state.currentPropertyArray.forEach((currentPropertyId) => {
 			if (currentPropertyId !== '') {
@@ -269,7 +281,7 @@
 	}
 
 	changeDisabled(false);
-  // TODO 芋艿：待讨论的优化点：1）单规格，要不要默认选中；2）默认要不要选中第一个规格
+	// TODO 芋艿：待讨论的优化点：1）单规格，要不要默认选中；2）默认要不要选中第一个规格
 </script>
 
 <style lang="scss" scoped>
@@ -401,6 +413,28 @@
 					background: #f8f8f8;
 				}
 			}
+		}
+	}
+
+	.iconBox {
+		width: fit-content;
+		height: fit-content;
+		padding: 2rpx 10rpx;
+		background-color: rgb(255, 242, 241);
+		color: #ff2621;
+		font-size: 24rpx;
+		margin-left: 5rpx;
+	}
+
+	.origin-price-text {
+		font-size: 26rpx;
+		font-weight: 400;
+		text-decoration: line-through;
+		color: $gray-c;
+		font-family: OPPOSANS;
+
+		&::before {
+			content: '￥';
 		}
 	}
 </style>
