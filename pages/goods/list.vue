@@ -277,7 +277,6 @@
     if (code !== 0) {
       return;
     }
-	console.log('数据流',data)
 	// 使用 map 提取每个对象的 id 属性
 	const ids = data.list.map(item => item.id);
 	// 使用 join 方法将 id 数组连接成一个用逗号分隔的字符串
@@ -304,7 +303,6 @@
   const settleData = ref()
   async function getSettlementByIds(ids) {
     const { data } = await SpuApi.getSettlementProduct(ids);
-    // console.log('结算信息',data)
   	return data;
   }
   

@@ -76,7 +76,6 @@
 		} = await BargainApi.getActivitySuccess();
 		bargainSuccessList.value = data.successList
 		bargainTotal.value = data.successUserCount
-		console.log(bargainSuccessList.value)
 	}
 	// 查询活动列表
 	const activityTotal = ref(0) // 活动总数
@@ -94,7 +93,6 @@
 		activityList.value = activityList.value.concat(...data.list);
 		activityTotal.value = data.total;
 		loadStatus.value = activityList.value.length < activityTotal.value ? 'more' : 'noMore';
-		// console.log('shuju',data)
 	}
 	// 加载更多
 	function loadMore() {

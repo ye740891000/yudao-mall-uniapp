@@ -202,8 +202,6 @@
    */
   function calculateGoodsColumn(height = 0, where = 'left') {
     // 处理完
-	console.log('用来处理的数据',state.goodsList)
-	console.log(11111)
     if (!state.goodsList[count]) return;
     // 增加列的高度
     if (where === 'left') leftHeight += height;
@@ -226,14 +224,12 @@
    */
   async function getGoodsListByIds(ids) {
     const { data } = await SpuApi.getSpuListByIds(ids);
-	// console.log('商品信息',data)
     return data;
   }
   //获取结算信息
   const settleData = ref()
   async function getSettlementByIds(ids) {
     const { data } = await SpuApi.getSettlementProduct(ids);
-    // console.log('结算信息',data)
 	return data;
   }
   
@@ -284,11 +280,9 @@
     const ms = await getGoodsListByIds(spuIds.join(','));
 	settleData.value = await getSettlementByIds(spuIds.join(','))
 	state.goodsList = await enrichDataWithSkus(ms,settleData.value)
-	// console.log('计算后',state.goodsList)
     // 只有双列布局时需要
     if (layoutType === LayoutTypeEnum.TWO_COL){
       // 分列
-	  console.log('用来分流的数据',state.goodsList)
       calculateGoodsColumn();
     }
   });

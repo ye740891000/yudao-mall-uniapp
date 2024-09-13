@@ -67,7 +67,6 @@
 		});
 		return goodsImg;
 	};
-	console.log('shuju', props)
 </script>
 <style lang="scss" scoped>
 	.model-box {

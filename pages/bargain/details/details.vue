@@ -101,7 +101,6 @@
 			id: id
 		});
 		bargainInfo.value = data
-		console.log('shuju', bargainInfo.value)
 	}
 	//获得砍价记录分页
 	const recordPageParams = ref({
@@ -119,7 +118,6 @@
 		bargainRecord.value = bargainRecord.value.concat(...data.list);
 		bargainRecordTotal.value = data.total;
 		loadStatus.value = bargainRecord.value.length < bargainRecordTotal.value ? 'more' : 'noMore';
-		console.log('jilu',data)
 	}
 	// 加载更多
 	function loadMore() {

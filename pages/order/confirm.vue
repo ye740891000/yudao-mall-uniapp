@@ -307,7 +307,6 @@
 		state.orderPayload = JSON.parse(options.data);
 		await getOrderInfo();
 		await getCoupons();
-		console.log('数据', state)
 	});
 </script>
 

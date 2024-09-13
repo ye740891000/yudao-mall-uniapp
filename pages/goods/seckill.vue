@@ -212,7 +212,6 @@
 		} = await SeckillApi.getSeckillActivity(id);
 		activity.value = data;
 		timeStatusEnum.value = getTimeStatusEnum(activity.value.startTime, activity.value.endTime);
-		console.log('处理后',timeStatusEnum.value)
 		state.percent = 100 - data.stock / data.totalStock * 100;
 		// 查询商品
 		await getSpu(data.spuId);
@@ -255,7 +254,6 @@
 		});
 
 		state.skeletonLoading = false;
-		console.log('shuju', state)
 	};
 
 	onLoad((options) => {

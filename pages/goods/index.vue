@@ -186,7 +186,6 @@
 
 	// 规格变更
 	function onSkuChange(e) {
-		console.log('传来的规格改变',e)
 		if(e.type == 4){
 			settleData.value = e
 			setShow.value = true
@@ -270,7 +269,6 @@
 		} = await CouponApi.getCouponTemplateList(state.goodsId, 2, 10);
 		if (code === 0) {
 			state.couponInfo = data;
-			console.log('优惠券',state)
 		}
 	}
 	//获取结算信息
@@ -279,9 +277,7 @@
 	async function getSettlementByIds(ids) {
 	  const { data } = await SpuApi.getSettlementProduct(ids);
 	  settleData.value = handle(data)
-	  console.log('处理后数据',settleData.value)
 	  state.goodsInfo.skus = handListPrice(state.goodsInfo.skus,data[0].skus)
-	  console.log('要传递的数据',state.goodsInfo)
 	}
 	//判断是否有限时折扣信息
 	function handle(array){
@@ -322,7 +318,6 @@
 			// 加载到商品
 			state.skeletonLoading = false;
 			state.goodsInfo = res.data;
-			console.log('sku',res.data)
 			// 加载是否收藏
 			if (isLogin.value) {
 				FavoriteApi.isFavoriteExists(state.goodsId, 'goods').then((res) => {

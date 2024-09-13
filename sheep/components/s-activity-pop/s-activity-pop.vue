@@ -131,7 +131,6 @@
 		activityMap: {},
 		couponInfo: computed(() => props.modelValue.couponInfo)
 	});
-	console.log('shuju', state)
 	watch(
 		() => props.show,
 		() => {
@@ -143,7 +142,6 @@
 							return;
 						}
 						state.activityMap[activity.id] = handActitList(res.data.rules);
-						console.log('最终数据', state)
 					})
 				});
 			}

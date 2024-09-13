@@ -94,7 +94,6 @@
 	});
 
 	const propertyList = convertProductPropertyList(props.goodsInfo.skus);
-	console.log('传递来的sku信息', props.goodsInfo.skus)
 	// SKU 列表
 	const skuList = computed(() => {
 		let skuPrices = props.goodsInfo.skus;
@@ -108,7 +107,6 @@
 		() => state.selectedSku,
 		(newVal) => {
 			emits('change', newVal);
-			console.log('选中的sku信息', state.selectedSku)
 		}, {
 			immediate: true, // 立即执行
 			deep: true, // 深度监听
@@ -124,7 +122,6 @@
 
 	// 加入购物车
 	function onAddCart() {
-		console.log('购物车',state.selectedSku)
 		if (state.selectedSku.id <= 0) {
 			sheep.$helper.toast('请选择规格');
 			return;

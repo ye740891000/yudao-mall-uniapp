@@ -149,7 +149,6 @@
 		const now = dayjs();
 		const today = now.format('YYYY-MM-DD')
 		const select = ref([])
-		console.log('数据', data)
 		// 判断时间段的状态
 		data.forEach((config, index) => {
 			const startTime = dayjs(`${today} ${config.startTime}`)
@@ -158,20 +157,16 @@
 			if (now.isBefore(startTime)) {
 				config.status = TimeStatusEnum.WAIT_START;
 				// select.value[index] = config.id;
-				console.log('未开始',select.value,activeTimeIndex.value)
 			} else if (now.isAfter(endTime)) {
 				config.status = TimeStatusEnum.END;
 				// select.value[index] = config.id;
-				console.log('已结束',select.value,activeTimeIndex.value)
 			} else {
 				config.status = TimeStatusEnum.STARTED;
 				// select.value[index] = config.id;
 				activeTimeIndex.value = index
-				console.log('进行中',select.value,activeTimeIndex.value)
 			}
 		})
 		timeConfigList.value = data
-		console.log('传递',select.value,activeTimeIndex.value)
 		// 默认选中进行中的活动
 		handleChangeTimeConfig(activeTimeIndex.value, select.value[activeTimeIndex.value]);
 		// 滚动到进行中的时间段
@@ -188,7 +183,6 @@
 	const activeTimeIndex = ref(0) // 当前选中的时间段的索引
 	const activeTimeConfig = computed(() => timeConfigList.value[activeTimeIndex.value]) // 当前选中的时间段
 	const handleChangeTimeConfig = (index, id) => {
-		console.log('点击',index + '+' + id)
 		activeTimeIndex.value = index
 
 		// 查询活动列表
