@@ -20,7 +20,7 @@ const isMiniProgram = typeof wx !== 'undefined' && typeof wx.getSystemInfoSync =
 // 解析逗号分隔的域名
 const parseCommaSeparatedUrls = (urls) => {
   if (!urls) {
-    console.warn('未配置分享链接');
+    console.warn('未配置分享链接，使用默认域名');
     return null;
   }
   const urlList = urls
@@ -28,9 +28,10 @@ const parseCommaSeparatedUrls = (urls) => {
     .map(url => url.trim()) // 去除空白
     .filter(url => url); // 过滤空字符串
   if (urlList.length === 0) {
-    console.warn('分享链接配置为空或无效');
+    console.warn('分享链接配置为空或无效，使用默认域名');
     return null;
   }
+  console.log('可用域名列表:', urlList); // 打印可用域名列表
   return urlList[Math.floor(Math.random() * urlList.length)]; // 随机选择一个域名
 };
 
@@ -38,13 +39,13 @@ const parseCommaSeparatedUrls = (urls) => {
 // 普通浏览器：使用 SHOPRO_H5SHARE_URL
 // 小程序环境：使用 SHOPRO_MINI_BASE_URL
 export let h5shareUrl = isMiniProgram
-  ? parseCommaSeparatedUrls(import.meta.env.SHOPRO_MINI_BASE_URL)
-  : parseCommaSeparatedUrls(import.meta.env.SHOPRO_H5SHARE_URL);
+  ? parseCommaSeparatedUrls(import.meta.env.SHOPRO_MINI_BASE_URL) || 'https://doc.iocoder.cn/'
+  : parseCommaSeparatedUrls(import.meta.env.SHOPRO_H5SHARE_URL) || 'https://doc.iocoder.cn/';
 
 // 确保 h5shareUrl 是完整的 URL
 if (h5shareUrl && !h5shareUrl.startsWith('http')) {
-  console.warn('h5shareUrl 必须是完整的 URL，不能是路径');
-  h5shareUrl = 'https://default-h5.example.com'; // 如果配置错误，设置为默认值
+  console.warn('h5shareUrl 必须是完整的 URL，不能是路径，使用默认域名');
+  h5shareUrl = 'https://doc.iocoder.cn/'; // 如果配置错误，设置为默认值
 }
 
 // 调试信息
