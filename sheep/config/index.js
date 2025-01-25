@@ -37,19 +37,18 @@ const parseCommaSeparatedUrls = (urls) => {
 // 获取 H5 分享链接
 // 普通浏览器：使用 SHOPRO_H5SHARE_URL
 // 小程序环境：使用 SHOPRO_MINI_BASE_URL
-export const h5shareUrl = isMiniProgram
+export let h5shareUrl = isMiniProgram
   ? parseCommaSeparatedUrls(import.meta.env.SHOPRO_MINI_BASE_URL)
   : parseCommaSeparatedUrls(import.meta.env.SHOPRO_H5SHARE_URL);
 
 // 确保 h5shareUrl 是完整的 URL
 if (h5shareUrl && !h5shareUrl.startsWith('http')) {
   console.warn('h5shareUrl 必须是完整的 URL，不能是路径');
-  h5shareUrl = null; // 如果配置错误，设置为 null
+  h5shareUrl = 'https://default-h5.example.com'; // 如果配置错误，设置为默认值
 }
 
 // 调试信息
-console.log('wx:', wx);
-console.log('wx.getSystemInfoSync:', wx && wx.getSystemInfoSync);
+console.log('当前环境:', process.env.NODE_ENV);
 console.log('isMiniProgram:', isMiniProgram);
 console.log('h5shareUrl:', h5shareUrl);
 
