@@ -198,7 +198,8 @@
         // 简单长度验证
         url.length >= 10
       );
-    } catch {
+    } catch (error) {
+      console.error(error);
       return false;
     }
   }
