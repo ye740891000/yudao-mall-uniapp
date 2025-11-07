@@ -35,6 +35,11 @@
               :data="state.categoryList"
               :activeMenu="state.activeMenu"
             />
+            <third-one
+              v-if="state.style === 'third_one'"
+              :data="state.categoryList"
+              :activeMenu="state.activeMenu"
+            />
             <uni-load-more
               v-if="
                 (state.style === 'first_one' || state.style === 'first_two') &&
@@ -55,6 +60,7 @@
 
 <script setup>
   import secondOne from './components/second-one.vue';
+  import thirdOne from './components/third-one.vue';
   import firstOne from './components/first-one.vue';
   import firstTwo from './components/first-two.vue';
   import sheep from '@/sheep';
@@ -66,7 +72,7 @@
   import { handleTree } from '@/sheep/helper/utils';
 
   const state = reactive({
-    style: 'second_one', // first_one（一级 - 样式一）, first_two（二级 - 样式二）, second_one（二级）
+    style: 'third_one', // first_one（一级 - 样式一）, first_two（一级 - 样式二）, second_one（二级）, third_one（三级）
     categoryList: [], // 商品分类树
     activeMenu: 0, // 选中的一级菜单，在 categoryList 的下标
 
