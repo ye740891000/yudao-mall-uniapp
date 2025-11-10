@@ -93,6 +93,23 @@ const OrderApi = {
       },
     });
   },
+  // 获得订单详细：sync 是可选参数
+  // PATH需包含「${商品订单号} 」，微信将把你在支付预下单接口填入的 out_trade_no 替换此内容，如「index/orderDetail?id=${商品订单号}&channel=1」。PATH最多输入1条。
+  // https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/order_center/order_center.html
+  // 小程序商品订单详情path配置为：pages/order/detail?id=${商品订单号}&comein_type=wechat
+  getOrderDetailByPayOrderNo: (id, sync) => {
+    return request({
+      url: `/trade/order/get-detailByPayOrderNo`,
+      method: 'GET',
+      params: {
+        id,
+        sync,
+      },
+      custom: {
+        showLoading: false,
+      },
+    });
+  },
   // 订单列表
   getOrderPage: (params) => {
     return request({
