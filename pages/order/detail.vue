@@ -405,7 +405,7 @@
     let res;
     if (state.comeinType === 'wechat') {
       // TODO 芋艿：【微信物流】微信场景下
-      res = await OrderApi.getOrderDetailByOutTradeNo(id, {
+      res = await OrderApi.getOrderDetail(id, {
         merchant_trade_no: state.merchantTradeNo,
       });
     } else {
