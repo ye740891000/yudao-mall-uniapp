@@ -296,7 +296,7 @@
           // #ifdef MP-WEIXIN
           this.safeAreaInsets = screenHeight - safeArea.bottom;
           // #endif
-          // #ifndef MP-WEIXIN
+          // #ifndef MP-WEIXIN || MP-ALIPAY
           this.safeAreaInsets = safeAreaInsets.bottom;
           // #endif
         } else {

@@ -46,6 +46,18 @@
           <view class="circle" />
         </view>
 
+        <!-- 7.3 支付宝小程序登录 -->
+        <button
+          v-if="sheep.$platform.name === 'alipayMiniProgram'"
+          @tap="thirdLogin('alipay')"
+          class="ss-reset-button auto-login-btn"
+        >
+          <image
+            class="auto-login-img"
+            :src="sheep.$url.static('/static/img/shop/platform/alipay.png')"
+          />
+        </button>
+
         <!-- 7.2 微信的公众号、App、小程序的登录，基于 openid + code -->
         <button
           v-if="
@@ -185,7 +197,7 @@
       } else {
         sheep.$helper.toast('请选择是否同意协议');
       }
-      return;
+      // return;
     }
     const loginRes = await sheep.$platform.useProvider(provider).login();
     if (loginRes) {

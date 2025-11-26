@@ -3,7 +3,7 @@
     <view
       class="ui-fixed-box"
       :id="`fixed-${uuid}`"
-      :class="[{ fixed: state.fixed }]"
+      :class="['fixed']"
       :style="[
         {
           left: sticky ? 'auto' : '0px',
@@ -150,10 +150,13 @@
   });
 
   const computedQuery = () => {
+    console.log('uuid', uuid)
+    console.log('computedQuery', sheep.$platform.device.windowHeight)
     uni.createSelectorQuery()
       .in(vm)
       .select(`#fixed-${uuid}`)
       .boundingClientRect((data) => {
+        console.log('createSelectorQuery', data)
         if (data != null) {
           state.content = data;
           if (unref(props.sticky)) {
@@ -165,7 +168,9 @@
   };
 
   const setFixed = (value) => {
+    console.log('setFixed1', sheep.$platform.device.windowHeight)
     if (unref(props.bottom)) {
+      console.log('setFixed2', sheep.$platform.device.windowHeight)
       state.fixed =
         value >=
         state.content.bottom -
