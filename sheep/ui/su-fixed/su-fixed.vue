@@ -154,7 +154,6 @@
       .in(vm)
       .select(`#fixed-${uuid}`)
       .boundingClientRect((data) => {
-        console.log('createSelectorQuery', data)
         if (data != null) {
           state.content = data;
           if (unref(props.sticky)) {
