@@ -3,7 +3,7 @@
     <view
       class="ui-fixed-box"
       :id="`fixed-${uuid}`"
-      :class="['fixed']"
+      :class="[{ fixed: state.fixed }]"
       :style="[
         {
           left: sticky ? 'auto' : '0px',
