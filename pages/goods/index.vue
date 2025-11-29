@@ -197,7 +197,7 @@
 
         <!-- 满减送/限时折扣活动弹窗 -->
         <s-activity-pop
-          v-model="state"
+          v-model="state.showActivityModel"
           :show="state.showActivityModel"
           @close="state.showActivityModel = false"
           @get="onTakeCoupon"

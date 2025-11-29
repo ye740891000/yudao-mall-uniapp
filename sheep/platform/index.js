@@ -9,18 +9,18 @@
  * @param {Object} device - 设备信息
  */
 
-import { isEmpty } from 'lodash-es';
+import { isEmpty } from 'lodash';
 // #ifdef H5
 import { isWxBrowser } from '@/sheep/helper/utils';
 // #endif
-import wechat from './provider/wechat/index.js';
-import apple from './provider/apple';
+import platformService from '@/sheep/platform/provider/index/index';
+import apple from './provider/apple/index';
 import share from './share';
 import Pay from './pay';
 
-const device = uni.getWindowInfo();
+const device = uni.getSystemInfoSync();
 
-const os = uni.getDeviceInfo().platform;
+const os = device.platform;
 
 let name = '';
 let provider = '';
@@ -53,6 +53,12 @@ platform = 'miniProgram';
 provider = 'wechat';
 // #endif
 
+// #ifdef MP-ALIPAY
+name = 'AlipayMiniProgram';
+platform = 'miniProgram';
+provider = 'alipay';
+// #endif
+
 if (isEmpty(name)) {
   uni.showToast({
     title: '暂不支持该平台',
@@ -60,18 +66,40 @@ if (isEmpty(name)) {
   });
 }
 
+// 定义需要加载的平台列表
+const PLATFORMS = ['wechat', 'alipay'];
+
 // 加载当前平台前置行为
 const load = () => {
-  if (provider === 'wechat') {
-    wechat.load();
+  if (PLATFORMS.includes(provider)) {
+    platformService.load();
+  } else if (provider === 'apple') {
+    // 苹果平台的特殊加载逻辑（如果需要）
+    apple.load && apple.load();
+  } else if (provider) {
+    console.log(`平台 ${provider} 无需前置加载`);
+  } else {
+    console.log('未知平台');
   }
 };
 
-// 使用厂商独占sdk name = 'wechat' | 'alipay' | 'apple'
+// 根据平台标识返回对应服务，使用厂商独占sdk name = 'wechat' | 'alipay' | 'apple'
 const useProvider = (_provider = '') => {
-  if (_provider === '') _provider = provider;
-  if (_provider === 'wechat') return wechat;
-  if (_provider === 'apple') return apple;
+  const targetProvider = _provider || provider;
+
+  // 苹果平台特殊处理
+  if (targetProvider === 'apple') {
+    return apple;
+  }
+
+  // 校验是否是已登记的平台
+  if (PLATFORMS.includes(targetProvider)) {
+    return platformService;
+  }
+
+  // 未登记的平台返回 null 或抛出提示
+  console.warn(`未注册的平台：${targetProvider}`);
+  return null;
 };
 
 // 支付服务转发
