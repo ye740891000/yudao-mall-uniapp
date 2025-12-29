@@ -23,6 +23,9 @@ const device = uni.getWindowInfo();
 
 const os = uni.getDeviceInfo().platform;
 
+const uniSystemInfo= uni.getSystemInfoSync();
+const uniPlatform = uniSystemInfo?.uniPlatform ?? 'default';
+
 let name = '';
 let provider = '';
 let platform = '';
@@ -54,7 +57,7 @@ platform = 'miniProgram';
 provider = 'wechat';
 // #endif
 
-// #ifdef MP-ALIPAY 
+// #ifdef MP-ALIPAY
 name = 'alipayMiniProgram';
 platform = 'alipayMiniProgram';
 provider = 'alipay';
@@ -177,6 +180,7 @@ const _platform = {
   os,
   provider,
   platform,
+  uniPlatform,
   useProvider,
   checkUpdate,
   checkNetwork,

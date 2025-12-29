@@ -182,10 +182,11 @@ const adaptTenant = async () => {
 
 /** 初始化装修模版 */
 const adaptTemplate = async (appTemplate, templateId) => {
+  let type = $platform.uniPlatform;
   const { data: diyTemplate } = templateId
     ? // 查询指定模板，一般是预览时使用
       await DiyApi.getDiyTemplate(templateId)
-    : await DiyApi.getUsedDiyTemplate();
+    : await DiyApi.getUsedDiyTemplate(type);
   // 模板不存在
   if (!diyTemplate) {
     $router.error('TemplateError');
