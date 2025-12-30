@@ -1,10 +1,13 @@
 import request from '@/sheep/request';
 
 const DiyApi = {
-  getUsedDiyTemplate: () => {
+  getUsedDiyTemplate: (platform) => {
     return request({
       url: '/promotion/diy-template/used',
       method: 'GET',
+      params: {
+        platform
+      },
       custom: {
         showError: false,
         showLoading: false,
