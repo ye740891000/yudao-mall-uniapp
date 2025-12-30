@@ -24,7 +24,7 @@ const device = uni.getWindowInfo();
 const os = uni.getDeviceInfo().platform;
 
 const uniSystemInfo= uni.getSystemInfoSync();
-const uniPlatform = uniSystemInfo?.uniPlatform ?? 'default';
+const uniPlatform = uniSystemInfo?.uniPlatform ?? '';
 
 let name = '';
 let provider = '';
